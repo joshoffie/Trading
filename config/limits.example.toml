@@ -1,0 +1,48 @@
+# Hard limits the bot can't override. Copy to config/limits.toml (gitignored)
+# and set your own numbers. Every value below is a PLACEHOLDER showing the
+# format, not a suggestion.
+
+# Tickers the bot may BUY. Empty = it can't buy anything.
+# It can always sell what you already hold.
+allowed_symbols = []
+
+# "whole": buy whole shares only. Stops can then sit at Alpaca as
+#          good-'til-canceled orders between runs.
+# "fractional": any dollar amount, but Alpaca only takes fractional
+#          orders as day orders, so stops expire at each close and the
+#          bot has to place them again every morning.
+share_mode = "whole"
+
+# Biggest a single position may get, as dollars AND as a share of equity.
+# The lower of the two wins.
+max_position_usd = 0
+max_position_pct = 0.5
+
+max_open_positions = 1
+max_orders_per_day = 1
+
+# If the model proposes more orders than this in one run, the whole reply
+# is thrown out.
+max_intents_per_run = 1
+
+min_order_usd = 0
+
+# Settled cash the bot must always leave untouched.
+cash_reserve_usd = 0
+
+# Buys stop (sells still allowed) when equity drops below this...
+equity_floor_usd = 0
+# ...or falls more than this fraction since the previous close.
+max_daily_loss_pct = 0.5
+
+# A buy's stop must be below the current price, but no further below than
+# this fraction.
+max_stop_distance_pct = 0.5
+
+# Whole-share mode sizes orders as if the price were this much higher, so a
+# fill a little above the last price still fits in settled cash.
+price_buffer_pct = 0.01
+
+# Create this file to stop all trading: touch STOP
+# Delete it to resume.
+kill_switch_file = "STOP"

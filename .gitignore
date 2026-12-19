@@ -1,0 +1,17 @@
+# secrets
+.env
+config/limits.toml
+
+# kill switch file
+STOP
+
+# runtime output
+logs/
+state/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
